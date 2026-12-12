@@ -43,5 +43,7 @@ In no particular order, my goals are to:
 
 **Writing tools are more important than ever**: As agentic AI has taken over more of 'writing the code', and I have spent more time feeding instructions to it, I find I spend more time working with prose text than before. I notice more unpleasant friction in my writing workflows, especially in the triangle of interaction between my brain, the document, and the agent.
 
+**The best aspects of doom emacs could be integrated into the foundation**: Does anyone really want to use emacs without which-key and a sane keybinding scheme? Is the austerity of default emacs actually worth anything at this point? I think this project could afford to bake in more of the features everyone expects to have these days (like helix tried to do), so less needs to happen in the realm of third-party packages.
+
 
 ## Constraints
