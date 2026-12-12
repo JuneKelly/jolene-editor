@@ -47,3 +47,14 @@ In no particular order, my goals are to:
 
 
 ## Constraints
+
+A non-exhaustive list of constraints and guidelines:
+
+- Build for the human user first
+- Agents assist in the project, they don't lead
+- Understanding comes first, then action, then more understanding
+- Build upon a modern stack, like Rust
+- Use a decent lisp instead of elisp
+- Support macos, linux, and windows
+- Support gui and tui interfaces, and client-server mode
+- Build with agentic features in mind
