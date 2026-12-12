@@ -13,4 +13,4 @@ I'm just exploring at the moment. There's no editor here, yet.
 
 ## Important files
 
-- [/docs/001-origin/project-intent.md]: A statement of intent
+- [Project Intent](docs/001-origin/project-intent.md): A statement of intent
