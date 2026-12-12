@@ -31,5 +31,15 @@ In no particular order, my goals are to:
 
 ## Hunches
 
+**Emacs is worth preserving in spirit**: I suspect that the general outline of emacs is worth preserving, worth drawing lessons from and extrapolating. I believe this is especially true today, in a time when agentic AI is opening the way toward generally malleable user-defined software. When so much of what is being built today reminds one of emacs, it may be time to revisit emacs and see what can be taken forward.
+
+**A better lisp**: I suspect that much of the trouble with emacs is down to the nature of elisp. It's just not a good language. I think `jolene` should use a better lisp at its core.
+
+**Agentic AI can build, but it can't think**: In my experience, agentic AI can build software well. But even the best models seem to make fatal errors in reasoning and judgement, such that they need to be guided by human practitioners who actually understand the problem space, the solution space, and the implementation. It is also tempting to abdicate such underdtanding to the agents, leaving us unable to weigh in when we need to. I suspect the correct division of responsibility for this project is to use agents to help with research, validation, exploration, and brute implementation, but to retain understanding and intent with the human operators.
+
+**A modern tech stack**: Much of the jank of emacs seems to stem from the tech stack. A lack of pervasive asynchrony, an _old_ core that few people can work on. A program that still feels like wading through wet cement despite the incredible increase in speed of computers over the last decades. Fatal bugs on some platforms (like macOS) that remain unresolved for months or years at a time. Building on top of a modern tech stack could solve a lot of these problems (or at least lay the foundations to enable them to be solved as they arise)
+
+**Agentic integration**: Emacs already resembles the kind of software that is now emerging in the agentic era, bundles of 'headless' functionality exposed as uniform APIs and via text, plus a malleable UI layer, with the user being able to modify the software at-will. This is similarity is something to explore.
+
 
 ## Constraints
