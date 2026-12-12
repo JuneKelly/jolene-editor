@@ -1,5 +1,7 @@
 # Todo
 
+- [ ] Outline intent and direction
+
 - [ ] Set up agent instructions
 
 - [ ] Distill knowledge on what makes emacs great
