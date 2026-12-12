@@ -39,7 +39,7 @@ In no particular order, my goals are to:
 
 **A modern tech stack**: Much of the jank of emacs seems to stem from the tech stack. A lack of pervasive asynchrony, an _old_ core that few people can work on. A program that still feels like wading through wet cement despite the incredible increase in speed of computers over the last decades. Fatal bugs on some platforms (like macOS) that remain unresolved for months or years at a time. Building on top of a modern tech stack could solve a lot of these problems (or at least lay the foundations to enable them to be solved as they arise)
 
-**Agentic integration**: Emacs already resembles the kind of software that is now emerging in the agentic era, bundles of 'headless' functionality exposed as uniform APIs and via text, plus a malleable UI layer, with the user being able to modify the software at-will. This is similarity is something to explore.
+**Agentic integration**: Emacs already resembles the kind of software that is now emerging in the agentic era, bundles of 'headless' functionality exposed as uniform APIs and via text, plus a malleable UI layer, with the user being able to modify the software at-will. This is similarity is something to explore. If the foundations are built right, a user can ask an agent to write lisp code to implement any feature or UI the user could ever want, with little friction.
 
 **Writing tools are more important than ever**: As agentic AI has taken over more of 'writing the code', and I have spent more time feeding instructions to it, I find I spend more time working with prose text than before. I notice more unpleasant friction in my writing workflows, especially in the triangle of interaction between my brain, the document, and the agent.
 
