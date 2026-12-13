@@ -57,6 +57,7 @@ A non-exhaustive list of constraints and guidelines:
 - Use a decent lisp instead of elisp
 - Support macos, linux ~~, and windows~~ (port to windows later, see Claude's commentary below)
 - Support tui ~~and gui~~ interface ~~, and client-server mode~~ (see Claude's commentary below)
+- A headless core, with a defined front-end protocol (like nvim)
 - Build with agentic features in mind
 
 (Note: Claude had a point on the scope being too wide and ambitious. Focus on the MVP first)
@@ -65,9 +66,9 @@ A non-exhaustive list of constraints and guidelines:
 
 ## Claude's Commentary
 
-_A viability assessment, written 2026-12-13 against this draft. There was no code at the time._
+_A viability assessment, written 2026-12-13 when there was no code. The Strengths, Risks and Suggestions sections were written against the original constraints, when Windows, the GUI and client-server mode were still in scope. The "Revised assessment" at the end reflects the narrowed constraints above._
 
-**Overall**: Very likely to succeed as a learning project, since the goals define success as understanding. As an editor in daily use, it's achievable but carries high risk, and scope is the main reason.
+**Overall (original constraints)**: Very likely to succeed as a learning project, since the goals define success as understanding. As an editor in daily use, it's achievable but carries high risk, and scope is the main reason.
 
 ### Strengths
 
@@ -90,3 +91,54 @@ _A viability assessment, written 2026-12-13 against this draft. There was no cod
 - **Make the first milestone much smaller**: TUI only, one OS, an embedded existing lisp, and editing prose and markdown files. That targets the writing friction named above, and it tests the main idea (a lisp-programmable core) cheaply.
 - **Before choosing an architecture, write down the specific emacs features that matter**: buffers as the universal interface, self-documentation, live redefinition, advice and hooks, and so on. This is what keeps the project from drifting.
 - **Treat the remaining platforms, the GUI and client-server mode as goals that shape the architecture**, not as MVP requirements.
+
+### Headless core vs. client-server mode
+
+_Added 2026-12-13, after discussing what "client-server mode" was meant to cover._
+
+The goal behind "client-server mode" was the pattern from agent-friendly web applications: a headless backend with a well-defined API, and a UI layer that can change separately, or even be written by agents. For an editor this splits into two separate decisions:
+
+1. **The architecture boundary (headless core).** The core holds buffers, commands, keymaps and the lisp runtime, and knows nothing about rendering. Frontends consume a defined view model or stream of redraw events and send input back. Neovim is the clearest example: UIs such as Neovide and Firenvim attach to `nvim --embed` over a documented msgpack-RPC API. Lem does something similar with its terminal, SDL2 and webview frontends. This costs little to design in early, and it's what makes "TUI first, GUI later" realistic.
+2. **The process boundary (client-server mode in the usual sense).** The core runs as a long-lived process and clients connect over a socket, as with emacs's `server-start` and `emacsclient`. This is where Xi ran into trouble: an asynchronous RPC link between frontend and core made cursor and edit synchronisation hard. This can wait, as long as boundary 1 is clean.
+
+**How emacs fits.** Emacs gets the important half right: everything is reachable through one uniform interface, lisp. Much of it runs headless (`emacs --batch`), and an agent can already drive a running emacs with `emacsclient --eval`. In the web analogy, the lisp API is the backend's API. The display engine (`xdisp.c`), however, is deeply tangled up with the core. That causes a large share of the jank, and it's the opposite of a clean separation.
+
+**Two kinds of "UI".** The web analogy merges two layers that are separate in an editor:
+
+- **The rendering frontend**: terminal cells or GPU pixels, input handling, fonts. This is fixed infrastructure that rarely changes and that users don't customise.
+- **UI built in lisp out of buffers, windows and overlays**: magit, which-key, completion popups, dashboards. This is where emacs is malleable, and where "an agent writes any UI you want" really happens.
+
+The emacs-style goal is mainly the second layer: a rich, well-documented lisp API for building UI on top of a stable frontend protocol. Agents writing whole frontends is the web model, and it matters less here.
+
+**Implications**
+
+- The "headless core with a defined frontend protocol" constraint captures the important part.
+- An early, cheap way in for agents is a socket for evaluating lisp and inspecting the running editor's state. No separate process architecture is needed for that.
+- Multi-client and remote setups stay a later goal that this architecture keeps possible.
+
+### Revised assessment
+
+_Added 2026-12-13, against the narrowed constraints: TUI only, macOS and Linux, a headless core with a defined frontend protocol._
+
+**Overall**: Much more viable. Scope was the main risk, and the narrowed constraints remove most of it. A TUI editor on macOS and Linux with a headless core, used daily for your own prose writing, is a realistic target. As a rough estimate, that's months of part-time work with agent help rather than years.
+
+**What changed**
+
+- **The hardest part is gone.** Cross-platform GUI text rendering was the biggest time sink, and it's out of the MVP.
+- **Windows later is cheap.** Rust terminal libraries such as crossterm already support Windows, so porting a TUI is mostly testing and fixing edge cases.
+- **The headless core costs little and pays off.** It's a design rule for the MVP, not extra features, and it keeps the GUI, multi-client setups and agent frontends possible later.
+
+**Risks that remain, most important first**
+
+1. **Choosing the lisp is now the biggest decision.** It determines how fast lisp-built UI renders, how the concurrency model works, how much you build yourself and how good the error messages are. There are three realistic paths:
+   - Embed Steel, a Scheme written in Rust. This keeps everything in Rust.
+   - Embed Janet. It's small, mature and written in C.
+   - Write your own. This suits the learning goal, but it's also the easiest way to spend a year never reaching an editor.
+
+   Choosing Common Lisp would raise the question of why not build on Lem.
+2. **The concurrency model is unresolved and conflicts with "pervasive asynchrony".** Lisp runtimes are usually single-threaded. You need to decide how background jobs (language servers, agents, file watching) hand results back to lisp code without the races or freezes emacs has. Neovim's answer is an event loop with callbacks on the main thread. This is a core design question, and settling it before writing the core is worth the time.
+3. **Defining the protocol too early.** "Like nvim" could push you towards an RPC protocol on day one. Defining the boundary as an in-process Rust interface first, and serialising it later, avoids Xi's synchronisation problems while keeping the separation.
+4. **The MVP still isn't written down.** "TUI, prose and markdown, programmable in lisp, a socket for evaluating lisp" is a good outline, but it needs explicit done criteria.
+5. **Ecosystem and sustained effort.** These are unchanged, but they matter less now that the target is your own daily use rather than adoption by others.
+
+**Verdict**: The project no longer depends on solving many hard problems at once. It depends on two design decisions, the lisp and the concurrency model, plus discipline about the MVP. Those are exactly what the "understanding first" approach is built for, so they're the right next focus, before writing any code.
