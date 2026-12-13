@@ -55,6 +55,38 @@ A non-exhaustive list of constraints and guidelines:
 - Understanding comes first, then action, then more understanding
 - Build upon a modern stack, like Rust
 - Use a decent lisp instead of elisp
-- Support macos, linux, and windows
-- Support gui and tui interfaces, and client-server mode
+- Support macos, linux ~~, and windows~~ (port to windows later, see Claude's commentary below)
+- Support tui ~~and gui~~ interface ~~, and client-server mode~~ (see Claude's commentary below)
 - Build with agentic features in mind
+
+(Note: Claude had a point on the scope being too wide and ambitious. Focus on the MVP first)
+
+--------
+
+## Claude's Commentary
+
+_A viability assessment, written 2026-12-13 against this draft. There was no code at the time._
+
+**Overall**: Very likely to succeed as a learning project, since the goals define success as understanding. As an editor in daily use, it's achievable but carries high risk, and scope is the main reason.
+
+### Strengths
+
+- **The goals limit the downside.** The understanding goals (what editors are, what made emacs great) pay off even if the MVP never ships.
+- **The agentic angle is a real differentiator.** An editor where all state and behaviour can be inspected and changed through a lisp is a very good target for an agent. That's a stronger pitch now than "emacs but in Rust" would have been five years ago.
+- **Agents suit much of the work.** Ropes, keymap tables, the terminal renderer, platform glue and test scaffolding are well-understood problems. The rule that the human owns the design while agents do the bulk implementation fits this kind of project.
+- **Domain knowledge.** Years of emacs use plus clear complaints (jank, no async, elisp, a bare default setup) is the right starting point.
+
+### Risks
+
+1. **The constraints add up to a multi-year project.** Three operating systems, GUI and TUI, client-server mode, a new lisp, and agentic features would each be substantial alone. Cross-platform GUI text rendering in Rust (font shaping, input methods, bidirectional text, HiDPI) is notoriously hard. Zed wrote its own UI framework (GPUI) to get it right.
+2. **Similar projects have stalled.** Remacs (emacs ported to Rust) was abandoned. Xi (a Rust editor with an async core) was abandoned, and its author's retrospectives argue the heavily async, multi-process design made it harder. Read them before committing to "pervasive asynchrony" and client-server mode.
+3. **The closest existing project is Lem**, an emacs-like editor written in Common Lisp with GUI and TUI frontends. It has already tried most of these hunches. It's worth studying what it got right and why it hasn't taken off.
+4. **"A decent lisp" is undecided, and it's the most important design choice.** Writing a new lisp is a project in itself. Embedding an existing one means taking on its semantics and its limits. Steel, a Scheme written in Rust that has been used for Helix plugins, is one candidate; check its current status.
+5. **Emacs's value is mostly its ecosystem** (magit, org, eglot, and so on), not its core. The doom-style "batteries included" plan helps, but whatever gets built in is what users will have for a long time.
+6. **The MVP isn't defined yet.** Without a definition, nothing tells you when to stop expanding scope.
+
+### Suggestions
+
+- **Make the first milestone much smaller**: TUI only, one OS, an embedded existing lisp, and editing prose and markdown files. That targets the writing friction named above, and it tests the main idea (a lisp-programmable core) cheaply.
+- **Before choosing an architecture, write down the specific emacs features that matter**: buffers as the universal interface, self-documentation, live redefinition, advice and hooks, and so on. This is what keeps the project from drifting.
+- **Treat the remaining platforms, the GUI and client-server mode as goals that shape the architecture**, not as MVP requirements.
