@@ -57,7 +57,7 @@ A non-exhaustive list of constraints and guidelines:
 - Use a decent lisp instead of elisp
 - Support macos, linux ~~, and windows~~ (port to windows later, see Claude's commentary below)
 - Support tui ~~and gui~~ interface ~~, and client-server mode~~ (see Claude's commentary below)
-- A headless core, with a defined front-end protocol (like nvim)
+- A headless core, with a defined front-end protocol (like nvim). This core owns the state
 - Build with agentic features in mind
 
 (Note: Claude had a point on the scope being too wide and ambitious. Focus on the MVP first)
