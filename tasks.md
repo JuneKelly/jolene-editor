@@ -1,6 +1,6 @@
 # Todo
 
-- [ ] Outline intent and direction
+- [x] Outline intent and direction
 
 - [ ] Set up agent instructions
 
